@@ -324,7 +324,7 @@ The <dfn attribute for="Proofreader">correctionExplanationLanguage</dfn> getter 
 
   1. [=Assert=]: this algorithm is running [=in parallel=].
 
-  1. Let |requested| be the result of [=measuring proofreader input usage=] given |input|, |includeCorrectionTypes|, |correctionExplanationLanguage|, |correctionExplanationLanguage|, and |stopProducing|.
+  1. Let |requested| be the result of [=measuring proofreader input usage=] given |input|, |includeCorrectionTypes|, |includeCorrectionExplanations|, |correctionExplanationLanguage|, and |stopProducing|.
 
   1. If |requested| is null, then return.
 
