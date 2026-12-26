@@ -268,7 +268,7 @@ A <dfn>language availabilities double</dfn> is a [=struct=] with the following [
 
 <h3 id="the-proofreader-class">The {{Proofreader}} class</h3>
 
-Every {{Proofreader}} has a <dfn for="Proofreader">include correction type</dfn>, a [=boolean=] or default to false, set during creation.
+Every {{Proofreader}} has a <dfn for="Proofreader">include correction types</dfn>, a [=boolean=] or default to false, set during creation.
 
 Every {{Proofreader}} has a <dfn for="Proofreader">include correction explanations</dfn>, a [=boolean=] or default to false, set during creation.
 
@@ -280,7 +280,7 @@ Every {{Proofreader}} has an <dfn for="Proofreader">correction explanation langu
 
 The <dfn attribute for="Proofreader">includeCorrectionTypes</dfn> getter steps are to return [=this=]'s [=Proofreader/include correction types=].
 
-The <dfn attribute for="Proofreader">type</dfn> getter steps are to return [=this=]'s [=Proofreader/include correction explanations=].
+The <dfn attribute for="Proofreader">includeCorrectionExplanations</dfn> getter steps are to return [=this=]'s [=Proofreader/include correction explanations=].
 
 The <dfn attribute for="Proofreader">expectedInputLanguages</dfn> getter steps are to return [=this=]'s [=Proofreader/expected input languages=].
 
