@@ -70,6 +70,7 @@ interface Proofreader {
     readonly attribute FrozenArray<DOMString>? expectedInputLanguages;
     readonly attribute DOMString? correctionExplanationLanguage;
 };
+Proofreader includes DestroyableModel;
 
 dictionary ProofreaderCreateCoreOptions {
     boolean includeCorrectionTypes = false;
