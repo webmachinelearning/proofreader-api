@@ -109,7 +109,7 @@ enum CorrectionType { "spelling", "punctuation", "capitalization", "grammar" };
 <div algorithm>
   The static <dfn method for="Proofreader">create(|options|)</dfn> method steps are:
 
-  1. Return the result of [=creating an AI model object=] given |options|, "{{Proofreader}}", [=validate and canonicalize proofreader options=], [=compute proofreader options availability=], [=download the proofreader model=], [=initialize the proofreader model=], [=create a proofreader object=], and false.
+  1. Return the result of [=creating an AI model object=] given |options|, "{{proofreader}}", [=validate and canonicalize proofreader options=], [=compute proofreader options availability=], [=download the proofreader model=], [=initialize the proofreader model=], [=create a proofreader object=], and false.
     </div>
 
 <div algorithm>
@@ -173,7 +173,7 @@ enum CorrectionType { "spelling", "punctuation", "capitalization", "grammar" };
 <div algorithm>
   The static <dfn method for="Proofreader">availability(|options|)</dfn> method steps are:
 
-  1. Return the result of [=computing AI model availability=] given |options|, "{{Proofreader}}", [=validate and canonicalize proofreader options=], and [=compute proofreader options availability=].
+  1. Return the result of [=computing AI model availability=] given |options|, "{{proofreader}}", [=validate and canonicalize proofreader options=], and [=compute proofreader options availability=].
     </div>
 
 <div algorithm>
