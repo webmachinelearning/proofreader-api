@@ -115,9 +115,11 @@ enum CorrectionType { "spelling", "punctuation", "capitalization", "grammar" };
 <div algorithm>
   To <dfn>validate and canonicalize proofreader options</dfn> given a {{ProofreaderCreateCoreOptions}} |options|, perform the following steps. They mutate |options| in place to canonicalize and deduplicate language tags, and throw an exception if any are invalid.
 
+  1. If |options|["{{ProofreaderCreateCoreOptions/expectedInputLanguages}}"] does not [=map/exist=], then set it to « ».
+
   1. [=Validate and canonicalize language tags=] given |options| and "{{ProofreaderCreateCoreOptions/expectedInputLanguages}}".
 
-  1. [=Validate and canonicalize language tags=] given |options| and "{{ProofreaderCreateCoreOptions/correctionExplanationLanguage}}".
+  1. If |options|["{{ProofreaderCreateCoreOptions/correctionExplanationLanguage}}"] [=map/exists=], then [=validate and canonicalize language tags=] given |options| and "{{ProofreaderCreateCoreOptions/correctionExplanationLanguage}}".
     </div>
 
 <div algorithm>
@@ -189,11 +191,15 @@ enum CorrectionType { "spelling", "punctuation", "capitalization", "grammar" };
 
   1. Let |inputLanguageAvailability| be the result of [=computing language availability=] given |options|["{{ProofreaderCreateCoreOptions/expectedInputLanguages}}"] and |double|'s [=language availabilities double/input languages=].
 
-  1. Let |correctionExplanationLanguagesList| be « |options|["{{ProofreaderCreateCoreOptions/correctionExplanationLanguage}}"] ».
+  1. Let |correctionExplanationLanguageAvailability| be "{{Availability/available}}".
 
-  1. Let |correctionExplanationLanguageAvailability| be the result of [=computing language availability=] given |correctionExplanationLanguagesList| and |double|'s [=language availabilities double/correction explanation languages=].
+  1. If |options|["{{ProofreaderCreateCoreOptions/correctionExplanationLanguage}}"] [=map/exists=], then:
 
-  1. Set |options|["{{ProofreaderCreateCoreOptions/correctionExplanationLanguage}}"] to |correctionExplanationLanguagesList|[0].
+    1. Let |correctionExplanationLanguagesList| be the [=ordered set=] « |options|["{{ProofreaderCreateCoreOptions/correctionExplanationLanguage}}"] ».
+
+    1. Set |correctionExplanationLanguageAvailability| to the result of [=computing language availability=] given |correctionExplanationLanguagesList| and |double|'s [=language availabilities double/correction explanation languages=].
+
+    1. Set |options|["{{ProofreaderCreateCoreOptions/correctionExplanationLanguage}}"] to |correctionExplanationLanguagesList|[0].
 
   1. Return the [=Availability/minimum availability=] given « |availability|, |inputLanguageAvailability|, |correctionExplanationLanguageAvailability| ».
     </div>
